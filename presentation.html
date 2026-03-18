@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Distribution in the Agentic Era — Four Scenarios for 2032</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --accent: #00ff80;
+    --accent-dim: rgba(0, 255, 128, 0.12);
+    --accent-mid: rgba(0, 255, 128, 0.25);
+    --gray-100: #f5f5f5;
+    --gray-200: #e5e5e5;
+    --gray-400: #999999;
+    --gray-600: #666666;
+    --gray-800: #333333;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 18px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--black);
+    color: var(--white);
+    padding: 0 40px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  nav .logo {
+    font-weight: 900;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+  }
+  nav .logo span { color: var(--accent); }
+  nav a {
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--accent); }
+  nav .nav-links { display: flex; gap: 28px; }
+
+  /* ---- HERO ---- */
+  .hero {
+    margin-top: 56px;
+    background: var(--black);
+    color: var(--white);
+    padding: 120px 40px 100px;
+    text-align: center;
+  }
+  .hero .badge {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 40px;
+    font-weight: 700;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    max-width: 800px;
+    margin: 0 auto 28px;
+  }
+  .hero .subtitle {
+    font-size: 1.05rem;
+    color: var(--gray-400);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+  .hero .meta {
+    font-size: 0.7rem;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- CONTENT WRAPPER ---- */
+  .content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- SECTION SPACING ---- */
+  .section-break {
+    padding: 80px 0 0;
+  }
+
+  /* ---- TYPOGRAPHY ---- */
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 48px;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 36px;
+    margin-bottom: 8px;
+    color: var(--gray-600);
+  }
+  p {
+    margin-bottom: 20px;
+  }
+  strong {
+    font-weight: 700;
+  }
+
+  /* ---- SCENARIO HEADER ---- */
+  .scenario-header {
+    background: var(--black);
+    color: var(--white);
+    margin: 80px -24px 48px;
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scenario-header .scenario-num {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .scenario-header h2 {
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .scenario-header .tagline {
+    font-size: 1.15rem;
+    color: var(--gray-400);
+    font-style: italic;
+    line-height: 1.5;
+    max-width: 580px;
+  }
+  .scenario-header .quadrant-tag {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    border: 1px solid rgba(0,255,128,0.3);
+    padding: 4px 12px;
+    font-weight: 600;
+  }
+
+  /* ---- ACCENT LINE ---- */
+  .accent-line {
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  /* ---- CALLOUT BOX ---- */
+  .callout {
+    background: var(--gray-100);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin: 32px 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .callout.dark {
+    background: var(--black);
+    color: var(--white);
+    border-left-color: var(--accent);
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ---- STAT BLOCK ---- */
+  .stat-row {
+    display: flex;
+    gap: 20px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 140px;
+    background: var(--black);
+    color: var(--white);
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray-400);
+    line-height: 1.4;
+  }
+
+  /* ---- DATA TABLE ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0;
+    font-size: 0.85rem;
+  }
+  thead th {
+    background: var(--black);
+    color: var(--white);
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tbody tr:hover { background: var(--accent-dim); }
+
+  /* ---- PERSONA CARD ---- */
+  .persona {
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    margin: 32px 0;
+  }
+  .persona .persona-name {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .persona .persona-desc {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+  }
+
+  /* ---- POWER MAP ---- */
+  .power-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .power-item {
+    border: 1px solid var(--gray-200);
+    padding: 20px;
+  }
+  .power-item .power-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: var(--black);
+    display: inline-block;
+    padding: 2px 8px;
+  }
+  .power-item p {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+  }
+
+  /* ---- CARRIER CARDS ---- */
+  .carrier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .carrier-card {
+    border: 1px solid var(--gray-200);
+    padding: 20px;
+  }
+  .carrier-card .carrier-name {
+    font-weight: 800;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+  .carrier-card .carrier-type {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .carrier-card .verdict {
+    display: inline-block;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .carrier-card .verdict.win { background: var(--accent); color: var(--black); }
+  .carrier-card .verdict.mixed { background: #ffd000; color: var(--black); }
+  .carrier-card .verdict.lose { background: #ff4444; color: var(--white); }
+  .carrier-card p {
+    font-size: 0.82rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+  }
+
+  /* ---- SIGNAL LIST ---- */
+  .signal-list {
+    list-style: none;
+    margin: 24px 0;
+    counter-reset: signal;
+  }
+  .signal-list li {
+    counter-increment: signal;
+    padding: 16px 0 16px 56px;
+    border-bottom: 1px solid var(--gray-200);
+    position: relative;
+    font-size: 0.92rem;
+  }
+  .signal-list li::before {
+    content: counter(signal);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 36px;
+    height: 36px;
+    background: var(--black);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+  }
+
+  /* ---- QUADRANT MATRIX ---- */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2px;
+    margin: 40px 0;
+    background: var(--gray-200);
+  }
+  .matrix-cell {
+    background: var(--white);
+    padding: 28px 24px;
+  }
+  .matrix-cell.active {
+    background: var(--black);
+    color: var(--white);
+  }
+  .matrix-cell .cell-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .matrix-cell .cell-title {
+    font-weight: 800;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .matrix-cell .cell-desc {
+    font-size: 0.78rem;
+    color: var(--gray-400);
+    line-height: 1.5;
+  }
+  .matrix-cell.active .cell-desc { color: var(--gray-400); }
+
+  /* ---- TOC ---- */
+  .toc {
+    background: var(--gray-100);
+    padding: 40px 48px;
+    margin: 48px -24px;
+  }
+  .toc h3 {
+    margin-top: 0;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gray-600);
+    margin-bottom: 20px;
+  }
+  .toc a {
+    display: block;
+    color: var(--black);
+    text-decoration: none;
+    padding: 8px 0;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--gray-200);
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--accent); }
+  .toc a span {
+    color: var(--gray-400);
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-left: 8px;
+  }
+
+  /* ---- SYNTHESIS SECTION ---- */
+  .synthesis {
+    background: var(--black);
+    color: var(--white);
+    margin: 80px -24px 0;
+    padding: 72px 48px;
+  }
+  .synthesis h2 { color: var(--white); }
+  .synthesis h3 { color: var(--accent); margin-top: 40px; }
+  .synthesis p { color: var(--gray-400); }
+  .synthesis strong { color: var(--white); }
+  .synthesis table thead th { background: var(--gray-800); }
+  .synthesis table tbody td {
+    border-bottom-color: var(--gray-800);
+    color: var(--gray-400);
+  }
+  .synthesis table tbody tr:hover { background: rgba(255,255,255,0.05); }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--black);
+    color: var(--gray-600);
+    text-align: center;
+    padding: 48px 40px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--gray-800);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    .scenario-header { margin: 60px -24px 36px; padding: 40px 28px; }
+    .scenario-header .quadrant-tag { position: static; margin-bottom: 16px; display: inline-block; }
+    .power-grid { grid-template-columns: 1fr; }
+    .carrier-grid { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+    .matrix { grid-template-columns: 1fr; }
+    .synthesis { padding: 48px 28px; }
+    nav .nav-links { display: none; }
+  }
+
+  /* ---- SCROLL ANIMATION ---- */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SCENARIO<span>LAB</span></div>
+  <div class="nav-links">
+    <a href="#overview">Overview</a>
+    <a href="#s1">Scenario 1</a>
+    <a href="#s2">Scenario 2</a>
+    <a href="#s3">Scenario 3</a>
+    <a href="#s4">Scenario 4</a>
+    <a href="#synthesis">Synthesis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Strategic Foresight &bull; 2032 Horizon</div>
+  <h1>How will AI agents reshape travel distribution?</h1>
+  <p class="subtitle">Four scenarios for how the agentic web evolves — or fails to — and what it means for airlines, GDSs, OTAs, and every company in between.</p>
+  <p class="meta">Based on the Agentic AI Tech Analysis &bull; March 2026 &bull; 45 min read</p>
+</section>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- INTRO -->
+  <section class="section-break fade-in" id="overview">
+    <div class="accent-line"></div>
+    <p>A new infrastructure layer is emerging: AI agents that discover, negotiate with, and transact with other agents on behalf of humans and businesses. Several open protocols — <strong>MCP</strong>, <strong>A2A</strong>, <strong>Agent Cards</strong>, <strong>UCP</strong>, <strong>AP2</strong>, <strong>ACP</strong> — aim to make this possible.</p>
+    <p>Whether they succeed in travel is an open question. Aviation has a long history of slow standards adoption. NDC took 15+ years to reach meaningful penetration. At the same time, consumer AI assistants are advancing fast, and big tech is building agent capabilities into their ecosystems.</p>
+    <p><strong>We built four scenarios that genuinely disagree with each other</strong> — about what the world looks like by 2032, who holds power, and what an airline should do about it.</p>
+  </section>
+
+  <!-- QUADRANT MAP -->
+  <section class="fade-in">
+    <h3>The scenario map</h3>
+    <p style="font-size: 0.88rem; color: var(--gray-600); margin-bottom: 20px;">Two axes. Four quadrants. Four fundamentally different worlds.</p>
+
+    <div style="text-align: center; margin-bottom: 8px;">
+      <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-400); font-weight: 600;">&uarr; Supplier power</span>
+    </div>
+    <div class="matrix">
+      <div class="matrix-cell active">
+        <div class="cell-label">Scenario 1</div>
+        <div class="cell-title">The Airline as API</div>
+        <div class="cell-desc">Open protocols + airlines own rich endpoints. The best-case for tech-forward carriers.</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="cell-label">Scenario 3</div>
+        <div class="cell-title">The Fortress Carriers</div>
+        <div class="cell-desc">Protocols fail. Airlines build proprietary walls. Travelers are fine with it.</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="cell-label">Scenario 2</div>
+        <div class="cell-title">The Agent is the New OTA</div>
+        <div class="cell-desc">Open protocols + consumer agents control the relationship. Airlines become interchangeable.</div>
+      </div>
+      <div class="matrix-cell active">
+        <div class="cell-label">Scenario 4</div>
+        <div class="cell-title">The Algorithmic Bazaar</div>
+        <div class="cell-desc">Protocols fail. Consumer agents scrape and brute-force. Nobody wins cleanly.</div>
+      </div>
+    </div>
+    <div style="display: flex; justify-content: space-between; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-400); font-weight: 600; margin-top: 8px;">
+      <span>&larr; Open protocols</span>
+      <span>Closed / fragmented &rarr;</span>
+    </div>
+    <div style="text-align: center; margin-top: 8px;">
+      <span style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gray-400); font-weight: 600;">&darr; Demand-side power</span>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <div class="toc fade-in">
+    <h3>In this analysis</h3>
+    <a href="#s1">Scenario 1: The Airline as API <span>Open + Supplier Power</span></a>
+    <a href="#s2">Scenario 2: The Agent is the New OTA <span>Open + Demand-Side Power</span></a>
+    <a href="#s3">Scenario 3: The Fortress Carriers <span>Closed + Supplier Power</span></a>
+    <a href="#s4">Scenario 4: The Algorithmic Bazaar <span>Closed + Demand-Side Power</span></a>
+    <a href="#synthesis">Cross-Scenario Synthesis <span>What's robust, what's a bet</span></a>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENARIO 1 -->
+  <!-- ============================================================ -->
+  <div id="s1">
+    <div class="scenario-header fade-in">
+      <div class="quadrant-tag">Open + Supplier Power</div>
+      <div class="scenario-num">Scenario 1</div>
+      <h2>The Airline as API</h2>
+      <div class="tagline">"We don't have a website anymore. We have 40,000 agent endpoints, a context pipeline nobody else can replicate, and the best fare engine on Earth."</div>
+    </div>
+
+    <h3>World Logic</h3>
+    <p>MCP and A2A matured faster than expected — not because airlines wanted them, but because fintech, healthcare, and logistics built critical mass first, and travel got pulled in. IATA pivoted from resisting to co-opting: it published IATA Agent Standards in 2029, a travel-specific profile of MCP/A2A handling fare rules, EMD issuance, and TIMATIC lookups natively.</p>
+    <p>The key unlock: 3–4 major airlines invested heavily in both <strong>Layer 1</strong> (cleaning up legacy APIs to eliminate the cognitive tax) and <strong>Layer 2</strong> (vector DBs, MCP servers, model routing, LLM firewalls, context pipelines). Airlines that completed this dual-layer buildout proved that rich agent endpoints could capture higher-yield bookings while cutting GDS fees.</p>
+    <p><strong>Agent Skills</strong> (<code>SKILL.md</code>) became the reusable building blocks: an airline publishes a "rebooking skill" once, and any compliant agent platform — from Concur to Google Assistant — invokes it.</p>
+
+    <h3>The distribution stack</h3>
+    <div class="stat-row fade-in">
+      <div class="stat-card">
+        <span class="num">~25%</span>
+        <span class="label">of bookings via MCP/A2A</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~30%</span>
+        <span class="label">via NDC</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~35%</span>
+        <span class="label">still on EDIFACT</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~10%</span>
+        <span class="label">proprietary APIs</span>
+      </div>
+    </div>
+
+    <p><strong>Commerce layer:</strong> UCP dominates (the Google+Shopify coalition was too large to challenge). Airlines publish negotiation capabilities at <code>/.well-known/ucp</code>. AP2 secures payments via Intent Mandates and Cart Mandates. ACP (OpenAI+Stripe) is alive but secondary.</p>
+    <p><strong>GDSs:</strong> Amadeus survived by becoming an "agent orchestration layer" and a major <strong>context provider</strong> — structuring real-time schedule, IROPS, and ATC data into agent-readable feeds. Sabre shrank. Travelport was acquired by PE.</p>
+    <p><strong>Cost structure:</strong> Airlines invested $50–150M each in the Layer 2 stack. Dynamic model routing sends 90% of interactions to small specialist models at ~$0.10/M tokens, reserving frontier models for complex IROPS.</p>
+
+    <div class="callout fade-in">
+      <p><strong>The cognitive tax, eliminated:</strong> A clean API call costs ~$0.002. A messy legacy API forces frontier-model reasoning at $5–8 — a 30x token inflation. Airlines that cleaned up Layer 1 turned every agent interaction from a $5 problem into a $0.01 transaction. That's the single highest-leverage investment in this scenario.</p>
+    </div>
+
+    <h3>The traveler story</h3>
+    <div class="persona fade-in">
+      <div class="persona-name">Yuki, 34</div>
+      <div class="persona-desc">Japanese corporate travel manager booking for a team of 12 engineers, Tokyo → Munich, 2-week project.</div>
+    </div>
+    <p>Yuki tells her SAP Concur agent: <em>"Book 12 people, NRT to MUC, arriving March 3, departing March 17. Business class if under ¥400,000 per person, otherwise premium economy. Everyone needs lounge access and 2 checked bags."</em></p>
+    <p>The Concur agent fans out A2A requests to Lufthansa, ANA, JAL, and Emirates. Each airline's agent responds with structured offers — fares, lounge passes, baggage, seat assignments. Lufthansa's agent uses its rebooking Skill and ancillary-bundling Skill natively. The Concur agent evaluates against company policy.</p>
+    <p>Behind the scenes: the full comparison across 4 carriers ran on a small specialist model. Cost: <strong>$0.03</strong>. Only the policy-exception analysis hit a frontier model. Total AI cost for this 12-person booking: <strong>$0.80</strong>.</p>
+
+    <h4>Disruption</h4>
+    <p>On day 3, ANA cancels the return leg due to a typhoon. ANA's disruption agent pushes a rebooking offer via A2A. The Concur agent drafts a plan: Lufthansa for the 8 engineers with domestic connections, later ANA for the 4 without.</p>
+
+    <div class="callout fade-in">
+      <p><strong>Human escalation (per governance rules):</strong> The Concur agent flags this plan for human review — 12 passengers, cross-carrier rebooking, total cost exceeding the auto-approval threshold. Yuki's TMC coordinator Kenji reviews in 8 minutes, approves with one modification: moving an engineer with a visa appointment to the earlier group. The rebooking executes agent-to-agent after Kenji's approval.</p>
+      <p>The human caught what the agent missed. That's by design.</p>
+    </div>
+
+    <h3>Power map</h3>
+    <div class="power-grid fade-in">
+      <div class="power-item">
+        <div class="power-label">Identity & Payment</div>
+        <p>Corporation holds payment via virtual cards. Airlines see traveler identity only at booking time via AP2 Cart Mandates — proof of authorization without raw credential exposure.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Inventory & Pricing</div>
+        <p>Airline revenue management intact and stronger — dynamic pricing per-agent-request based on richer context. Fare classes replaced by continuous pricing for agent channels. UCP enables counter-offers, not binary accept/reject.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Relationship Ownership</div>
+        <p>Split. Airlines own in-flight experience, loyalty, and domain context (live ops, pricing rules, crew constraints). Corporate agents own the booking decision. Neither fully controls.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Data Asymmetry</div>
+        <p>Relatively balanced. Airlines have real-time operations (the defensible context advantage). Corporate agents have preferences and policy. Context providers bridge the gap.</p>
+      </div>
+    </div>
+
+    <h3>Implications across carrier types</h3>
+    <div class="carrier-grid fade-in">
+      <div class="carrier-card">
+        <div class="carrier-name">Lufthansa Group</div>
+        <div class="carrier-type">European Legacy</div>
+        <div class="verdict win">Thriving</div>
+        <p>Invested early in both layers. Interaction cost: $3 → $0.03. Richest endpoints in industry. GDS fees down 40%. Star Alliance network is a moat.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Ryanair</div>
+        <div class="carrier-type">Pure LCC</div>
+        <div class="verdict mixed">Mixed</div>
+        <p>Thin agent endpoint — no interline, no disruption handling. Wins on pure price shopping. Only ~5% of agent-mediated bookings vs. ~15% of European passengers.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Emirates</div>
+        <div class="carrier-type">Gulf Superconnector</div>
+        <div class="verdict win">Thriving</div>
+        <p>Full-suite agent endpoint. Agents easily build complex multi-leg itineraries through DXB. $120M+ Layer 2 investment, funded by sovereign patience.</p>
+      </div>
+    </div>
+
+    <h3>Indirect retail & ancillary distribution</h3>
+    <p>The B2B2C ancillary layer is transformed but alive. Tour operators access ancillary inventory through MCP endpoints and invoke airline-published Agent Skills. Ancillary attach rates: <strong>~45%</strong> (up from ~25% in 2026).</p>
+    <p>A company in this space needs: MCP-compliant integration, Agent Skills for common workflows, post-booking modification handling, and <strong>context provider capabilities</strong> — structuring ancillary intelligence for agents, not just transacting.</p>
+
+    <h3>Intermodal exposure</h3>
+    <p><strong>Moderate.</strong> Agents can compare air vs. rail, but intermodal data isn't standardized yet. On routes under 500km with high-speed rail: agents recommend rail ~30% of the time. Short-haul LCCs lose ~8–12% of volume.</p>
+
+    <h3>Critical uncertainties</h3>
+    <ol class="signal-list fade-in">
+      <li>IATA's willingness to standardize agent protocols — if it stalls (as it did with NDC for years), the ecosystem fragments.</li>
+      <li>Airlines' ability to execute the Layer 2 buildout — $50–150M each, with ROI needed within 3 years or CFOs cut budgets.</li>
+      <li>EU AI Act enforcement scope — if agent-to-agent transactions require consumer-facing disclosures, compliance costs could kill the economics.</li>
+    </ol>
+
+    <h3>Early signals to watch (2026–2027)</h3>
+    <ol class="signal-list fade-in">
+      <li>IATA announces an "Agent Interoperability Standards" working group with 3+ top-10 carriers.</li>
+      <li>Amadeus launches an MCP-compliant middleware product and signs 2+ airline customers.</li>
+      <li>A major TMC deploys an A2A-compliant booking agent in production, using airline-published Agent Skills.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENARIO 2 -->
+  <!-- ============================================================ -->
+  <div id="s2">
+    <div class="scenario-header fade-in">
+      <div class="quadrant-tag">Open + Demand-Side Power</div>
+      <div class="scenario-num">Scenario 2</div>
+      <h2>The Agent is the New OTA</h2>
+      <div class="tagline">"The airline has the best API in the industry. The traveler's agent doesn't care."</div>
+    </div>
+
+    <h3>World Logic</h3>
+    <p>Open protocols succeeded. But the travel industry discovered a painful irony: the same open protocols that liberated airlines from GDS dependency also liberated consumer agents from airline loyalty programs.</p>
+    <p>Apple, Google, and a wave of startups built consumer-facing travel agents that use open protocols to access every airline's endpoint, compare everything in milliseconds, and optimize ruthlessly for the traveler's stated preferences — expressed as AP2 <strong>Intent Mandates</strong>.</p>
+    <p>Airlines invested heavily in Layer 1 and Layer 2. The infrastructure works. But it made them <em>better suppliers</em> — not more powerful ones. The parallel to what Amazon did to consumer brands is uncomfortably exact.</p>
+    <p>Agent Skills accelerated the power shift. Airlines published rebooking and bundling skills intending them for partner agents. Consumer agents absorbed them, learned airline-specific workflows, and now handle complex transactions without airline involvement.</p>
+
+    <div class="callout dark fade-in">
+      <p><strong>The defensive context advantage — breached.</strong> Airlines' domain context (live inventory, IROPS, pricing rules) is still generated proprietarily. But in an open-protocol world, consumer agents <em>access</em> it through MCP endpoints. The moat is thinner than expected. Proprietary in generation, accessible in consumption.</p>
+    </div>
+
+    <h3>The distribution stack</h3>
+    <div class="stat-row fade-in">
+      <div class="stat-card">
+        <span class="num">~35%</span>
+        <span class="label">leisure bookings via MCP/A2A</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~50%</span>
+        <span class="label">of leisure travel via Google + Apple agents</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">-60%</span>
+        <span class="label">OTA consumer traffic since 2027</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">-35%</span>
+        <span class="label">airline loyalty enrollment since 2028</span>
+      </div>
+    </div>
+
+    <p><strong>UI layer:</strong> Google uses <strong>A2UI</strong> (its own protocol) to render booking results inside Gemini. Apple uses a proprietary UI layer. Both reduce the airline's brand to a carrier name and logo in a standardized card. Airlines cannot control how their offer is presented.</p>
+    <p><strong>The "search" layer is gone.</strong> No comparison websites. Consumer agents do real-time multi-carrier shopping and present a <em>recommendation</em>, not a list. The agent is the search engine, the OTA, the travel advisor, and the customer service rep — simultaneously.</p>
+
+    <h3>The traveler story</h3>
+    <div class="persona fade-in">
+      <div class="persona-name">Maria, 52</div>
+      <div class="persona-desc">Retired teacher from Porto, booking her first trip to visit her daughter in Toronto. Flies once every 2–3 years. No airline loyalty. Speaks Portuguese and limited English.</div>
+    </div>
+    <p>Maria tells Google Assistant (in Portuguese): <em>"I want to visit Ana in Toronto. I arrive around April 20 and stay three weeks. Good price, direct or easy connection. I have a bad knee — aisle seat with extra legroom."</em></p>
+    <p>This becomes an AP2 <strong>Intent Mandate</strong>: the agent can search, compare, and recommend — but not purchase — within Maria's parameters.</p>
+    <p>Google's agent fans out MCP requests to 23 carriers serving OPO-YYZ. Every airline responds with rich offers. The agent invokes each airline's ancillary-bundling Skill. Evaluates 47 offers in 800ms using a small specialist model (<strong>$0.008</strong> total).</p>
+    <p>Recommendation: TAP direct OPO-YYZ, April 21, extra-legroom aisle 14C, 2 bags, €680 round-trip. Rendered through A2UI — Maria sees a clean card with TAP's logo. She doesn't see TAP's brand storytelling or loyalty pitch. <strong>TAP is a row in a card.</strong></p>
+    <p>Maria taps "Book this." The Intent Mandate upgrades to a <strong>Cart Mandate</strong> — tamper-proof consent for this specific purchase. Payment via AP2 through Google Pay.</p>
+
+    <h4>Disruption</h4>
+    <p>TAP retimes the outbound by 3 hours (06:15 departure). The agent knows Maria lives 90 minutes from the airport — a 03:00 wake-up. It checks alternatives across carriers. Finds Azores Airlines via Ponta Delgada at 10:00, €40 more.</p>
+    <div class="callout fade-in">
+      <p><strong>Human escalation (mandate boundary):</strong> Cancelling a paid booking and purchasing on a different carrier crosses the original Cart Mandate's scope. The agent does not act autonomously. It messages Maria: "TAP moved your flight to 6:15am. I found an alternative. Want me to switch?" Maria approves. A new Cart Mandate is generated. The switch executes agent-to-agent.</p>
+      <p>TAP lost a booking because their retiming didn't work — and the consumer agent made switching effortless.</p>
+    </div>
+
+    <h3>Power map</h3>
+    <div class="power-grid fade-in">
+      <div class="power-item">
+        <div class="power-label">Identity & Payment</div>
+        <p>Google/Apple hold everything — passport, loyalty numbers, payment, health data, preferences. AP2 mandates provide scoped authorization, not blanket access. But the scope is broad.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Inventory & Pricing</div>
+        <p>Under extreme pressure. Agents detect pricing patterns and route travelers to alternatives instantly. Yield premiums compressed 15–20%. Ancillary unbundling tricks backfire — agents evaluate total cost.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Relationship Ownership</div>
+        <p>Google/Apple own it. Maria feels loyalty to her agent, not TAP. Airlines are suppliers.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Data Asymmetry</div>
+        <p>Massively favors demand-side. Google knows what every traveler wants. Airlines have domain context, but agents can access it through MCP. The moat is thinner than planned.</p>
+      </div>
+    </div>
+
+    <h3>Implications across carrier types</h3>
+    <div class="carrier-grid fade-in">
+      <div class="carrier-card">
+        <div class="carrier-name">Lufthansa Group</div>
+        <div class="carrier-type">European Legacy</div>
+        <div class="verdict mixed">Mixed</div>
+        <p>Wins in corporate. Commoditized in leisure. Brand premium eroding — A2UI cards leave no room for storytelling. Ancillary revenue per pax down 12%. Layer 2 investment = table stakes, not a moat.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Ryanair</div>
+        <div class="carrier-type">Pure LCC</div>
+        <div class="verdict win">Thriving</div>
+        <p>Paradoxically their best scenario. Agents optimize on price → Ryanair's cost advantage surfaces everywhere. Market share +3 points. But ancillary revenue hit — agents advise skipping overpriced add-ons.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Emirates</div>
+        <div class="carrier-type">Gulf Superconnector</div>
+        <div class="verdict lose">Struggling</div>
+        <p>Brand experience invisible through protocol data and standardized UI. Turkish Airlines through IST often wins on price + time. "The shower in first class" isn't a field in an MCP response.</p>
+      </div>
+    </div>
+
+    <h3>Indirect retail & ancillary distribution</h3>
+    <p>Squeezed from both sides: airlines publish ancillaries directly through Agent Skills; consumer agents advise travelers to skip overpriced add-ons. Commodity reselling is automated away.</p>
+    <p>Survival path: become a <strong>context provider</strong> for ancillary intelligence — propensity-to-buy data, pricing benchmarks, regulatory constraints. Higher-margin, more defensible than transacting.</p>
+
+    <h3>Intermodal exposure</h3>
+    <p><strong>High.</strong> Agents recommend rail over air on routes under 600km. European rail share grew from ~35% to ~50% by 2032. Porto → Madrid? The agent recommends the overnight train by default.</p>
+
+    <h3>Early signals to watch (2026–2027)</h3>
+    <ol class="signal-list fade-in">
+      <li>Google announces a Gemini "Travel Agent" that completes end-to-end bookings via A2A/MCP with AP2 payment.</li>
+      <li>A top-10 OTA's quarterly revenue declines, citing "agent-mediated booking displacement."</li>
+      <li>An airline CEO publicly complains that consumer AI agents are "destroying brand differentiation."</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENARIO 3 -->
+  <!-- ============================================================ -->
+  <div id="s3">
+    <div class="scenario-header fade-in">
+      <div class="quadrant-tag">Closed + Supplier Power</div>
+      <div class="scenario-num">Scenario 3</div>
+      <h2>The Fortress Carriers</h2>
+      <div class="tagline">"We tried the open web. Now we're building walls, and travelers are fine with it."</div>
+    </div>
+
+    <h3>What happened to open protocols?</h3>
+    <p>Between 2026 and 2028, airlines experimented with open agent endpoints. Results were mixed. The Layer 2 buildout proved harder and more expensive than anticipated. Airlines that hadn't cleaned up Layer 1 faced the full cognitive tax — <strong>$5–8 per interaction</strong> through frontier-model reasoning.</p>
+    <p>Open protocols introduced attack surfaces. In 2028, a rogue agent mass-booked and cancelled 14,000 tickets on American Airlines — <strong>$23M in ghost inventory</strong>. Hallucination on inconsistent data produced a 3.2x higher error rate for open-protocol bookings. Airlines pulled back.</p>
+
+    <div class="callout fade-in">
+      <p><strong>The industry split into three blocs by 2029:</strong></p>
+      <p><strong>Fortress Carriers</strong> (Delta, LH Group, SIA, Emirates) built proprietary agent ecosystems. Rich AI capabilities, but only through their own SDK. No MCP. No A2A.</p>
+      <p><strong>GDS Modernizers</strong> — Amadeus launched "Agent Connect," a proprietary agent protocol. ~150 airlines. Incompatible with open standards.</p>
+      <p><strong>The Long Tail</strong> — hundreds of carriers still on EDIFACT/NDC with no agent capabilities.</p>
+    </div>
+
+    <h3>The distribution stack</h3>
+    <div class="stat-row fade-in">
+      <div class="stat-card">
+        <span class="num">~5%</span>
+        <span class="label">MCP/A2A (failed in travel)</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~15%</span>
+        <span class="label">Proprietary airline agents</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~25%</span>
+        <span class="label">GDS agent protocols</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~55%</span>
+        <span class="label">NDC + EDIFACT (legacy)</span>
+      </div>
+    </div>
+
+    <p><strong>Consumer trust plateaued at ~18%</strong> for agent-booked flights (vs. ~40% for restaurants, ~55% for groceries). Airlines with proprietary agents — controlling data quality and model stack — produced better outcomes. That justified keeping systems closed.</p>
+    <p>The EU's 2029 "Digital Travel Consumer Protection Directive" required AI agents to be carrier-certified, carry liability for errors, and disclose relationships. <strong>This killed the open-agent-books-anything model.</strong></p>
+
+    <h3>The traveler story</h3>
+    <div class="persona fade-in">
+      <div class="persona-name">Priya, 29</div>
+      <div class="persona-desc">Software engineer in Bangalore, booking Diwali trip to Jaipur. Family of 5: herself, husband, 2 kids under 6, mother-in-law with wheelchair.</div>
+    </div>
+    <p>Priya's market is dominated by IndiGo (~60% domestic India share). IndiGo's "6E Agent" launched in 2030 — a proprietary AI assistant that handles booking, ancillaries, and disruptions. It runs a tiered model stack internally: nano for schedule lookups ($0.001), small for booking ($0.01), frontier for wheelchair-accessible rebooking ($0.80). Hallucination rates: near zero. <strong>But it only books IndiGo flights.</strong></p>
+    <p>Priya tells 6E Agent her requirements. It returns three options — all IndiGo. She picks the morning flight. The agent handles WCHC SSR, extra-legroom seats, kids' meals, boarding passes — one flow, perfectly executed.</p>
+
+    <div class="callout fade-in">
+      <p><strong>What Priya misses:</strong> Air India has a direct BLR-JAI flight that's ₹800 cheaper per person with better wheelchair handling. But Priya doesn't have Air India's app. There's no interoperable discovery. She'd have to download a separate app, create an account, start over. She doesn't bother.</p>
+    </div>
+
+    <h4>Disruption</h4>
+    <p>Fog delays the BLR departure by 4 hours. 6E Agent rebooks to an afternoon flight, requests meal vouchers. But the wheelchair assistance at JAI was arranged for the original time. 6E Agent can't coordinate with airport ground handling — different system, no interoperability.</p>
+    <p><strong>Human escalation:</strong> 6E Agent detects the coordination gap and escalates to an IndiGo human agent. The human calls JAI PRM services. Total escalation time: 25 minutes. The system worked — because a human caught what the agent couldn't reach.</p>
+
+    <h3>Power map</h3>
+    <div class="power-grid fade-in">
+      <div class="power-item">
+        <div class="power-label">Identity & Payment</div>
+        <p>Airlines hold traveler data in separate walled gardens. Priya has distinct profiles on IndiGo, Air India, MakeMyTrip. No portability. No universal mandate mechanism.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Inventory & Pricing</div>
+        <p>Stronger than ever. Limited cross-carrier comparison restores pricing opacity. Airlines raise prices on captive routes. The cognitive tax is irrelevant — airlines control the pipeline end to end.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Relationship Ownership</div>
+        <p>The airline that captured you first owns you. IndiGo owns Priya — not because it's better, but because switching costs are high. Mobile carriers of the 2010s.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Data Asymmetry</div>
+        <p>Airlines know everything about their own customers. Nothing about customers they don't have. No shared intelligence layer. Context stays inside each carrier's walls.</p>
+      </div>
+    </div>
+
+    <h3>Implications across carrier types</h3>
+    <div class="carrier-grid fade-in">
+      <div class="carrier-card">
+        <div class="carrier-name">Lufthansa Group</div>
+        <div class="carrier-type">European Legacy</div>
+        <div class="verdict win">Strong</div>
+        <p>"LH Agent Suite" among industry's most capable. Locks in corporate accounts via bilateral integrations. Hallucination <0.5% for supported types. GDS savings real but limited.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Ryanair</div>
+        <div class="carrier-type">Pure LCC</div>
+        <div class="verdict win">Best case</div>
+        <p>Never wanted open protocols. Simple product = nano model handles 95% at near-zero cost. App is the channel. No interline needed. Market share +2 points.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Emirates</div>
+        <div class="carrier-type">Gulf Superconnector</div>
+        <div class="verdict mixed">Mixed</div>
+        <p>Excellent premium agent. But complex multi-leg DXB itineraries are harder to discover in a fragmented world. Connecting traffic growth slowed.</p>
+      </div>
+    </div>
+
+    <h3>Indirect retail & ancillary distribution</h3>
+    <p>Strong opportunity — <em>if</em> you integrate with each airline's proprietary platform. The play: "ancillary middleware" translating tour operator requests into carrier-specific formats. Unglamorous, bespoke, high-margin, defensible. The middleware company <em>becomes</em> the cross-carrier context provider by accumulation.</p>
+
+    <h3>Intermodal exposure</h3>
+    <p><strong>Low.</strong> No interoperable layer for cross-modal comparison. Rail and air stay siloed. Short-haul airlines are safer than in any other scenario.</p>
+
+    <h3>Early signals to watch (2026–2027)</h3>
+    <ol class="signal-list fade-in">
+      <li>A major airline publicly pauses its MCP/A2A pilot, citing security or hallucination concerns.</li>
+      <li>Amadeus announces a proprietary agent protocol that competes with (not implements) MCP/A2A.</li>
+      <li>A regulator opens a consultation on AI agent liability for travel bookings.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SCENARIO 4 -->
+  <!-- ============================================================ -->
+  <div id="s4">
+    <div class="scenario-header fade-in">
+      <div class="quadrant-tag">Closed + Demand-Side Power</div>
+      <div class="scenario-num">Scenario 4</div>
+      <h2>The Algorithmic Bazaar</h2>
+      <div class="tagline">"The airline is a row in a spreadsheet that the traveler's AI reads once and never thinks about again."</div>
+    </div>
+
+    <h3>World Logic</h3>
+    <p>This is the scenario airlines fear most and discuss least.</p>
+    <p>Open protocols failed in travel. The Layer 2 buildout stalled — most airlines completed Layer 1 partially at best. The migration path froze at Shadow/Assist. Airlines never reached Supervised or Autonomous for customer-facing transactions.</p>
+    <p>But consumer AI agents got powerful anyway. They didn't need MCP or A2A. They used <strong>brute force</strong>: screen scraping, reverse-engineered APIs, cached fare data, and data broker partnerships. By 2029, Apple and Google could compare, book, and manage flights across 200+ carriers without airline cooperation.</p>
+    <p>Airlines tried to block them. Courts sided with agents — "data portability" principles applied. <strong>Airlines lost distribution control without gaining any of the benefits open protocols would have provided.</strong></p>
+
+    <div class="callout dark fade-in">
+      <p><strong>The cognitive tax — weaponized.</strong> Consumer agents burn frontier-model tokens parsing messy airline websites: $2–8 per booking vs. $0.01–0.05 in Scenario 1. The 30x cost multiplier the source analysis warned about is real — it just landed on a different player. Google and Apple subsidize it. Airlines can't stop it.</p>
+    </div>
+
+    <h3>The distribution stack</h3>
+    <div class="stat-row fade-in">
+      <div class="stat-card">
+        <span class="num"><3%</span>
+        <span class="label">MCP/A2A adoption (dead)</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~4%</span>
+        <span class="label">error rate on agent bookings</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">$2–8</span>
+        <span class="label">cost per agent-mediated booking</span>
+      </div>
+      <div class="stat-card">
+        <span class="num">~20%</span>
+        <span class="label">airline direct bookings (down from 35%)</span>
+      </div>
+    </div>
+
+    <p><strong>How bookings actually flow:</strong> Authorized NDC, GDS feeds, screen scraping, cached pricing databases, consolidator rates. Patchwork. Ugly. Error-prone.</p>
+    <p><strong>Hallucination is persistent.</strong> Agents parsing scraped, inconsistent data fabricate fare rules, baggage policies, connection requirements. ~4% error rate (vs. ~0.5% for proprietary agents in Scenario 3). Most errors are minor. ~0.3% are serious — invalid tickets, incorrect TIMATIC assumptions.</p>
+    <p><strong>GDSs are the ironic winners.</strong> Amadeus and Sabre became the "data layer" — selling fare feeds and operational context to consumer agents. Lower margin, 10x volume. The GDS accidentally became the context provider, serving demand-side agents.</p>
+    <p><strong>OTAs:</strong> Dead for consumer search. Pivoted to "authorized booking completion endpoints" — invisible plumbing. Agent Skills: dead in travel. Airlines never published them.</p>
+
+    <h3>The traveler story</h3>
+    <div class="persona fade-in">
+      <div class="persona-name">Kevin, 41</div>
+      <div class="persona-desc">Electrician from Manchester, booking a 2-week package holiday to Antalya for family of 4. Budget: £3,500 all-in. Booked through TUI last year.</div>
+    </div>
+    <p>Kevin tells Siri: <em>"Book us a holiday like last year. Antalya, 2 weeks, mid-August, around £3,500. Same kind of hotel, all-inclusive, near the beach."</em></p>
+    <p>Apple's Travel Intelligence goes to work. No clean API access. It scrapes TUI's website (frontier model parsing HTML: <strong>$1.20</strong>), queries EasyJet Holidays' semi-public API ($0.03), pulls Jet2 from a 4-hour-old cache ($0.01). Total search cost: <strong>~$1.40</strong>, subsidized by Apple.</p>
+    <p>Recommends TUI: matches last year, includes kids' activities. Kevin says "book it." The agent completes the booking on tui.co.uk via automated browser interaction — filling forms, clicking buttons. No AP2 mandate. No MCP. Just a bot pretending to be Kevin in a browser.</p>
+
+    <h4>Disruption</h4>
+    <p>Turkish Airlines cancels Kevin's outbound flight. TUI's customer service is overwhelmed. The agent detects the cancellation before Kevin does (FlightAware feed). But it <em>cannot rebook through TUI's system</em> — too complex for reliable automation.</p>
+    <div class="callout fade-in">
+      <p><strong>Human escalation (by necessity, not design):</strong> The agent messages Kevin: "Your TUI flight is cancelled. Wait time for TUI is 2+ hours. I found a Jet2 alternative tomorrow for £380/person. I can book Jet2 now and file a TUI refund. Or I keep trying TUI. What do you prefer?"</p>
+      <p>Kevin books Jet2. Out of pocket £1,520. Refund takes 6 weeks. No agent-to-agent rebooking. No ticket transfer. No mandate chain. The system works well enough for simple bookings but <strong>breaks under stress</strong>.</p>
+    </div>
+
+    <h3>Power map</h3>
+    <div class="power-grid fade-in">
+      <div class="power-item">
+        <div class="power-label">Identity & Payment</div>
+        <p>Apple/Google hold the relationship. Airlines hold the booking record. The two sides don't share cleanly. Frequent mismatches. No cryptographic proof of authorization.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Inventory & Pricing</div>
+        <p>Adversarial arms race. Agents exploit cache lags. Airlines deploy volatile pricing and "agent-detection" systems serving different prices to automated browsers. Less predictable for everyone.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Relationship Ownership</div>
+        <p>Nobody owns it cleanly. Apple controls discovery. Airlines hold bookings and liability. Travelers caught between non-communicating systems.</p>
+      </div>
+      <div class="power-item">
+        <div class="power-label">Data Asymmetry</div>
+        <p>Consumer agents aggregate noisy, delayed, sometimes wrong data (cognitive tax as quality degradation). Airlines have accurate ops data but can't see demand. GDSs, selling to both sides, have the best picture.</p>
+      </div>
+    </div>
+
+    <h3>Implications across carrier types</h3>
+    <div class="carrier-grid fade-in">
+      <div class="carrier-card">
+        <div class="carrier-name">Lufthansa Group</div>
+        <div class="carrier-type">European Legacy</div>
+        <div class="verdict lose">Nightmare</div>
+        <p>Hundreds of millions spent on digital transformation — market didn't reward it. Consumer agents bypass everything. Revenue management gamed. ~€200M/year in effectiveness losses.</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Ryanair</div>
+        <div class="carrier-type">Pure LCC</div>
+        <div class="verdict win">Thriving (legally furious)</div>
+        <p>Cost advantage surfaces everywhere via agents. Revenue up 8%. Simultaneously suing Google and Apple in multiple jurisdictions. O'Leary calls it "the greatest theft in aviation history."</p>
+      </div>
+      <div class="carrier-card">
+        <div class="carrier-name">Emirates</div>
+        <div class="carrier-type">Gulf Superconnector</div>
+        <div class="verdict lose">Badly hurt</div>
+        <p>Brand experience invisible to scraping agents. Connecting traffic routes to Turkish/Qatar on price. A380 showers have declining ROI when invisible at purchase. Load factors -6 points on key routes.</p>
+      </div>
+    </div>
+
+    <h3>Indirect retail & ancillary distribution</h3>
+    <p>Agents can detect available ancillaries but can't reliably purchase through scraping. Attach rates: only <strong>~15%</strong> via agents vs. ~35% direct. The opening: become the <strong>"clean pipe"</strong> — authorized API access to airlines through which consumer agents route ancillary purchases. Ugly niche, defensible because airlines won't give agents direct access in this environment.</p>
+
+    <h3>Intermodal exposure</h3>
+    <p><strong>Very high — driven by friction asymmetry.</strong> Rail, bus, and rental car companies have open APIs. Cost per rail booking: ~$0.02. Cost per flight booking: $2–8. Agents bias toward modes that are <em>easier to book</em>. MAN-London: agents recommend rail ~60% of the time — partly speed, partly because it's 100x cheaper to process.</p>
+
+    <h3>Early signals to watch (2026–2027)</h3>
+    <ol class="signal-list fade-in">
+      <li>A major lawsuit between an airline and big tech over AI agent access to fare data.</li>
+      <li>Consumer AI assistants begin completing flight bookings via automated browser interaction — not authorized APIs.</li>
+      <li>An airline reports increased booking errors or "ghost bookings" from automated agent activity.</li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SYNTHESIS -->
+  <!-- ============================================================ -->
+  <div id="synthesis">
+    <div class="synthesis">
+      <div class="accent-line"></div>
+      <h2>Cross-Scenario Synthesis</h2>
+      <p style="max-width: 580px;">Four worlds. One question: what bets survive regardless of which future arrives?</p>
+
+      <h3>Robust across all four worlds</h3>
+
+      <p><strong style="font-size: 1.05rem;">1. Eliminate the cognitive tax.</strong></p>
+      <p>$0.002 vs. $5–8 per interaction. Clean APIs pay off in every scenario — they power agent endpoints (S1), reduce commoditization friction (S2), strengthen proprietary agents (S3), and are the only carrot that might bring consumer agents in from scraping (S4). <strong>Every dollar on API modernization is a no-regret move.</strong></p>
+
+      <p><strong style="font-size: 1.05rem;">2. Invest in domain context as the defensible asset.</strong></p>
+      <p>Live inventory, IROPS state, crew constraints, pricing rules, policy exceptions — this data is proprietary, perishable, and high-value in every quadrant. Build the context pipeline regardless.</p>
+
+      <p><strong style="font-size: 1.05rem;">3. Build the human escalation layer as a first-class system.</strong></p>
+      <p>"Human in the loop is non-negotiable" — the source analysis is emphatic. The differentiator is escalation <em>design</em>: when to involve humans, what to surface, how quickly. An engineering discipline, not an afterthought.</p>
+
+      <p><strong style="font-size: 1.05rem;">4. Protect loyalty data and traveler identity.</strong></p>
+      <p>In every scenario, traveler preference data is strategically valuable. In S1 & S3 it's a retention moat. In S2 it's under attack. In S4 it's one of the last reasons travelers interact directly. Don't share it freely.</p>
+
+      <h3>Scenario-dependent bets</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 40%;">Bet</th>
+            <th style="width: 30%;">Justified in</th>
+            <th style="width: 30%;">Risky in</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MCP/A2A endpoints + Agent Skills</td>
+            <td>S1 & S2</td>
+            <td>S3 & S4 (protocols don't win)</td>
+          </tr>
+          <tr>
+            <td>Proprietary agent ecosystem</td>
+            <td>S3</td>
+            <td>S2 (demand agents bypass it)</td>
+          </tr>
+          <tr>
+            <td>Blocking consumer agent access</td>
+            <td>S3 & S4</td>
+            <td>S1 & S2 (futile if open wins)</td>
+          </tr>
+          <tr>
+            <td>Apple/Google co-branded travel agents</td>
+            <td>S2</td>
+            <td>S1 (gives away relationship)</td>
+          </tr>
+          <tr>
+            <td>GDS / context provider acquisition</td>
+            <td>S4</td>
+            <td>S1 (GDS declining)</td>
+          </tr>
+          <tr>
+            <td>Intermodal partnerships (rail + air)</td>
+            <td>S2 & S4 (high exposure)</td>
+            <td>S3 (siloed world, low urgency)</td>
+          </tr>
+          <tr>
+            <td>Brand experience investment</td>
+            <td>S1 & S3 (brand visible)</td>
+            <td>S2 & S4 (invisible behind agent layer)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>The fork in the road</h3>
+      <p>Track two numbers. Together they tell you which world is arriving.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0;">
+        <div style="border: 1px solid var(--gray-800); padding: 28px;">
+          <div style="color: var(--accent); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 12px;">Leading Indicator #1</div>
+          <p style="color: var(--white); font-weight: 700; font-size: 1rem; margin-bottom: 8px;">What % of travel searches begin inside a general-purpose AI assistant?</p>
+          <p style="font-size: 0.82rem;">&gt;20% by end 2027 → Scenarios 2 or 4 (demand-side power)<br>&lt;10% → Scenarios 1 or 3 (supplier power)</p>
+        </div>
+        <div style="border: 1px solid var(--gray-800); padding: 28px;">
+          <div style="color: var(--accent); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 12px;">Leading Indicator #2</div>
+          <p style="color: var(--white); font-weight: 700; font-size: 1rem; margin-bottom: 8px;">How many top-20 airlines publish production Agent Cards at /.well-known/agent.json?</p>
+          <p style="font-size: 0.82rem;">5+ by end 2027 → Scenarios 1 or 2 (open protocols)<br>0–2 → Scenarios 3 or 4 (closed/fragmented)</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end .content -->
+
+<!-- FOOTER -->
+<footer>
+  <p>Grounded in: <a href="https://www.notion.so/lih/Agentic-AI-Tech-Analysis-3267244fed1c80408bb8c383e86d64e2">Agentic AI Tech Analysis</a> &bull; <a href="https://github.com/lh-innovationhub/agentic-retailing-research">agentic-retailing-research</a></p>
+  <p style="margin-top: 12px;">March 2026</p>
+</footer>
+
+<!-- SCROLL ANIMATION -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
